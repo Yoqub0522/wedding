@@ -1,0 +1,87 @@
+{% load static %}<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ info.groom }} & {{ info.bride }} — To'y taklifnomasi</title>
+<meta property="og:title" content="{{ info.groom }} & {{ info.bride }} to'yiga taklif">
+<meta property="og:description" content="{{ date_text }}, soat {{ time_text }} — {{ info.venue_name }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'invitation/css/style.css' %}">
+</head>
+<body>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<button class="music-btn" id="musicBtn" aria-label="Musiqa">♪</button>
+<audio id="bgm" loop preload="none">
+  <source src="{% static 'invitation/music/music.mp3' %}" type="audio/mpeg">
+</audio>
+
+<header class="hero">
+  <p class="eyebrow reveal">To'yimizga taklif qilamiz</p>
+  <h1 class="names reveal">
+    <span>{{ info.groom }}</span>
+    <i class="amp">&</i>
+    <span>{{ info.bride }}</span>
+  </h1>
+  <div class="divider reveal"><span>❦</span></div>
+  <p class="date reveal">{{ date_text }}</p>
+  <a href="#details" class="scroll reveal" aria-label="Pastga">⌄</a>
+</header>
+
+<section class="section" id="countdown">
+  <h2 class="reveal">To'ygacha qoldi</h2>
+  <div class="count reveal" id="count" data-target="{{ event_iso }}">
+    <div><b id="cd-d">00</b><small>kun</small></div>
+    <div><b id="cd-h">00</b><small>soat</small></div>
+    <div><b id="cd-m">00</b><small>daqiqa</small></div>
+    <div><b id="cd-s">00</b><small>soniya</small></div>
+  </div>
+  <p class="count-done" id="cdDone" hidden>Bugun bizning kunimiz! 💍</p>
+</section>
+
+<section class="section card-wrap" id="details">
+  <h2 class="reveal">To'y ma'lumotlari</h2>
+  <div class="info reveal">
+    <div class="row"><span>📅</span><div><small>Sana</small><b>{{ date_text }}</b></div></div>
+    <div class="row"><span>🕠</span><div><small>Vaqt</small><b>{{ time_text }}</b></div></div>
+    <div class="row"><span>🏛</span><div><small>Joy</small><b>{{ info.venue_name }}</b>{% if info.address %}<em>{{ info.address }}</em>{% endif %}</div></div>
+  </div>
+</section>
+
+<section class="section" id="map">
+  <h2 class="reveal">Xarita</h2>
+  <div class="map reveal">
+    <iframe src="{{ map_src }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Xarita"></iframe>
+  </div>
+  <a class="btn reveal" href="{{ map_link }}" target="_blank" rel="noopener">Xaritada ochish</a>
+</section>
+
+<section class="section" id="wishes">
+  <h2 class="reveal">Tilaklar kitobi</h2>
+  <p class="lead reveal">Yangi oilaga yaxshi tilaklaringizni qoldiring</p>
+  <form id="wishForm" class="form reveal" autocomplete="off">
+    {% csrf_token %}
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off">
+    <input type="text" name="name" placeholder="Ismingiz" maxlength="80" required>
+    <textarea name="text" placeholder="Tilagingiz..." rows="4" maxlength="1000" required></textarea>
+    <button class="btn" type="submit">Yuborish</button>
+    <p class="msg" id="wishMsg" role="status"></p>
+  </form>
+  <ul class="wish-list" id="wishList">
+    {% for w in wishes %}
+    <li><b>{{ w.name }}</b><p>{{ w.text }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<footer class="foot">
+  <p class="script">{{ info.groom }} & {{ info.bride }}</p>
+  <small>Sizni kutib qolamiz ♡</small>
+</footer>
+
+<script src="{% static 'invitation/js/main.js' %}"></script>
+</body>
+</html>
